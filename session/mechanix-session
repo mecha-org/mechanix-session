@@ -10,6 +10,10 @@ export XDG_CURRENT_DESKTOP=mechanix
 export XDG_SESSION_DESKTOP=mechanix
 export DESKTOP_SESSION=mechanix
 
+# Toolkits that adapt to phones (Qt Quick Controls, and Kirigami through it)
+# take their mobile layouts.
+export QT_QUICK_CONTROLS_MOBILE=true
+
 # A compositor still running belongs to a session that ended without shutting down.
 if systemctl --user -q is-active mechanix-compositor.service; then
     systemctl --user start --job-mode=replace-irreversibly mechanix-session-shutdown.target
@@ -20,10 +24,12 @@ systemctl --user reset-failed
 
 if command -v dbus-update-activation-environment >/dev/null 2>&1; then
     dbus-update-activation-environment --systemd \
-        XDG_SESSION_ID XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP DESKTOP_SESSION
+        XDG_SESSION_ID XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP DESKTOP_SESSION \
+        QT_QUICK_CONTROLS_MOBILE
 else
     systemctl --user import-environment \
-        XDG_SESSION_ID XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP DESKTOP_SESSION
+        XDG_SESSION_ID XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP DESKTOP_SESSION \
+        QT_QUICK_CONTROLS_MOBILE
 fi
 
 systemctl --user start mechanix-compositor.service
